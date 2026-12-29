@@ -1,88 +1,320 @@
-Html
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सजिलो बजार (Sajilo Bazar) — गोरखा</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सजिलो बजार (Sajilo Bazar) — गोरखा</title>
+  <meta name="description" content="गोरखाको आफ्नै डिजिटल बजार — सामान, सेवा र स्थानीय समाचार।" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', '"Inter"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-brand-700 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
-      <button id="brandBtn" class="flex items-center gap-2.5 text-left rounded-xl px-1.5 py-1 hover:bg-brand-800/60 transition">
-        <div class="w-10 h-10 rounded-xl bg-white text-brand-700 flex items-center justify-center font-extrabold text-xl shadow-sm">
-          स
-        </div>
-        <div class="leading-tight">
-          <div id="brandNameEl" class="font-bold text-base sm:text-lg tracking-tight">सजिलो बजार</div>
-          <div id="brandTaglineEl" class="text-[11px] text-brand-100 hidden sm:block">गोरखाको आफ्नै डिजिटल बजार</div>
-        </div>
-      </button> 
+<body class="bg-slate-50 text-slate-900 transition-colors duration-200 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-brand-700 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="brandBtn" type="button" onclick="setCategory('all')" class="flex items-center gap-3 text-left">
+        <div class="w-10 h-10 rounded-xl bg-white text-brand-800 flex items-center justify-center font-extrabold text-xl">स</div>
+        <div class="leading-tight">
+          <div id="brandNameEl" class="font-bold text-base sm:text-lg">सजिलो बजार</div>
+          <div id="brandTaglineEl" class="text-[11px] text-brand-100 hidden sm:block">गोरखाको आफ्नै डिजिटल बजार</div>
+        </div>
+      </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="quickSearchBtn" class="p-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 transition" aria-label="Search">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-        </button>
-        <button id="topAdminBtn" onclick="promptAdminPin()" class="px-3 py-2 rounded-xl bg-white text-brand-800 hover:bg-brand-50 font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1 transition" aria-label="Admin">
-          <span>एडमिन</span><span>🔒</span>
-        </button>
-        <button id="openMenuBtn" class="relative p-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 transition" aria-label="Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <span id="notifDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-brand-700"></span>
-        </button>
-        <button id="openSettingsBtn" class="p-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 transition" aria-label="Settings">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header> 
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-xs font-semibold">
+          <span id="langLabel">EN / ने</span>
+        </button>
+        <button type="button" onclick="openPostModal()" class="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-semibold">
+          + पोस्ट
+        </button>
+        <button type="button" onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg bg-white text-brand-800 hover:bg-brand-50 text-xs sm:text-sm font-bold">
+          एडमिन 🔒
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <!-- Toast Banner -->
-  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div> 
+  <main class="max-w-5xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div class="flex-1 flex items-center gap-2 bg-slate-100 rounded-xl px-3 py-2">
+        <span class="text-slate-500">🔍</span>
+        <input id="searchInput" type="text" oninput="renderPosts()" placeholder="सामान, सेवा वा समाचार खोज्नुहोस्..." class="w-full bg-transparent outline-none text-sm" />
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs">
+        <button data-cat="all" onclick="setCategory('all')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-700 text-white whitespace-nowrap">सबै</button>
+        <button data-cat="product" onclick="setCategory('product')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">सामान</button>
+        <button data-cat="service" onclick="setCategory('service')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">सेवा</button>
+        <button data-cat="news" onclick="setCategory('news')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 whitespace-nowrap">समाचार</button>
+      </div>
+    </section>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 pb-20">
-    <!-- Sub-view Back Bar -->
-    <div id="subHeader" class="hidden mb-4 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-sm">
-      <button id="backHomeBtn" class="inline-flex it
+    <section id="postsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    सजिलो बजार (Sajilo Bazar) — गोरखा • स्थानीय समुदायको डिजिटल चौतारी
+  </footer>
+
+  <!-- New Post Modal -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg">नयाँ पोस्ट पठाउनुहोस्</h2>
+        <button type="button" onclick="closePostModal()" class="text-slate-500 text-xl">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">पोस्ट पठाएपछि एडमिन स्वीकृतिपछि सार्वजनिक देखिन्छ।</p>
+      <form onsubmit="submitPost(event)" class="space-y-3">
+        <select id="postCat" class="w-full border rounded-xl px-3 py-2 text-sm">
+          <option value="product">सामान (Product)</option>
+          <option value="service">सेवा (Service)</option>
+          <option value="news">समाचार (News)</option>
+        </select>
+        <input id="postTitle" required placeholder="शीर्षक (जस्तै: अर्गानिक सुन्तला)" class="w-full border rounded-xl px-3 py-2 text-sm" />
+        <input id="postPrice" placeholder="मूल्य / स्थान (जस्तै: रु. १२०/केजी, गोरखा बजार)" class="w-full border rounded-xl px-3 py-2 text-sm" />
+        <textarea id="postDesc" rows="3" required placeholder="विवरण र सम्पर्क नम्बर..." class="w-full border rounded-xl px-3 py-2 text-sm"></textarea>
+        <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 rounded-xl text-sm">पठाउनुहोस्</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg">एडमिन प्यानल</h2>
+        <button type="button" onclick="closeAdminModal()" class="text-slate-500 text-xl">✕</button>
+      </div>
+
+      <div id="adminLoginBox" class="space-y-3">
+        <label class="block text-sm font-medium">६-अङ्कको पिन हाल्नुहोस्</label>
+        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" class="w-full border rounded-xl px-3 py-2 text-center tracking-widest text-lg" />
+        <button type="button" onclick="verifyAdminPin()" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 rounded-xl text-sm">लगइन गर्नुहोस्</button>
+      </div>
+
+      <div id="adminPanelBox" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>स्वीकृत / विचाराधीन पोस्टहरू</span>
+          <button type="button" onclick="logoutAdmin()" class="text-red-600 font-semibold">लगआउट</button>
+        </div>
+        <div id="adminPostsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = '849207';
+    const STORAGE_KEY = 'sajilo_bazar_posts_v1';
+    let currentCat = 'all';
+    let lang = 'ne';
+    let isAdminLoggedIn = false;
+
+    const DEFAULT_POSTS = [
+      { id: 1, cat: 'product', title: 'गोरखाको अर्गानिक सुन्तला', price: 'रु. १५० / केजी • गोरखा बजार', desc: 'ताजा बगैँचाबाट टिपिएको सुन्तला उपलब्ध छ। सम्पर्क: 9840000000', approved: true },
+      { id: 2, cat: 'service', title: 'प्लम्बिङ तथा बिजुली मर्मत सेवा', price: 'हरमटारी / सदरमुकाम', desc: 'घर तथा पसलको पाइपलाइन र वायरिङ मर्मत सेवा।', approved: true },
+      { id: 3, cat: 'news', title: 'गोरखा महोत्सवको तयारी तीव्र', price: 'स्थानीय समाचार', desc: 'व्यापार, कृषि र संस्कृति प्रवर्द्धनका लागि स्टल दर्ता खुला।', approved: true }
+    ];
+
+    function loadPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
+          return [...DEFAULT_POSTS];
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_POSTS];
+      }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap ' +
+          (active ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-700');
+      });
+      renderPosts();
+    }
+
+    function toggleLang() {
+      lang = lang === 'ne' ? 'en' : 'ne';
+      document.getElementById('brandNameEl').textContent = lang === 'ne' ? 'सजिलो बजार' : 'Sajilo Bazar';
+      document.getElementById('brandTaglineEl').textContent = lang === 'ne' ? 'गोरखाको आफ्नै डिजिटल बजार' : 'Gorkha Local Marketplace';
+      document.getElementById('searchInput').placeholder = lang === 'ne' ? 'सामान, सेवा वा समाचार खोज्नुहोस्...' : 'Search products, services, news...';
+      renderPosts();
+    }
+
+    function badgeText(cat) {
+      if (lang === 'en') return { product: 'Product', service: 'Service', news: 'News' }[cat] || cat;
+      return { product: 'सामान', service: 'सेवा', news: 'समाचार' }[cat] || cat;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderPosts() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const posts = loadPosts().filter(p => p.approved);
+      const filtered = posts.filter(p => {
+        const catOk = currentCat === 'all' || p.cat === currentCat;
+        const qOk = !q || (p.title + ' ' + p.desc + ' ' + p.price).toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      const grid = document.getElementById('postsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border">कुनै पोस्ट भेटिएन।</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800">${escapeHtml(badgeText(p.cat))}</span>
+            <h3 class="font-bold text-base text-slate-900">${escapeHtml(p.title)}</h3>
+            <p class="text-sm text-slate-600">${escapeHtml(p.desc)}</p>
+          </div>
+          <div class="text-xs font-semibold text-brand-700 pt-2 border-t border-slate-100">${escapeHtml(p.price || 'गोरखा')}</div>
+        </article>
+      `).join('');
+    }
+
+    function openPostModal() {
+      const m = document.getElementById('postModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePostModal() {
+      const m = document.getElementById('postModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitPost(e) {
+      e.preventDefault();
+      const posts = loadPosts();
+      posts.unshift({
+        id: Date.now(),
+        cat: document.getElementById('postCat').value,
+        title: document.getElementById('postTitle').value.trim(),
+        price: document.getElementById('postPrice').value.trim() || 'गोरखा',
+        desc: document.getElementById('postDesc').value.trim(),
+        approved: false
+      });
+      savePosts(posts);
+      e.target.reset();
+      closePostModal();
+      alert('तपाईंको पोस्ट पठाइयो। एडमिन स्वीकृतिपछि देखिनेछ।');
+    }
+
+    function openAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      syncAdminView();
+    }
+
+    function closeAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === ADMIN_PIN) {
+        isAdminLoggedIn = true;
+        document.getElementById('adminPinInput').value = '';
+        syncAdminView();
+      } else {
+        alert('पिन मिलेन।');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      syncAdminView();
+    }
+
+    function syncAdminView() {
+      document.getElementById('adminLoginBox').classList.toggle('hidden', isAdminLoggedIn);
+      document.getElementById('adminPanelBox').classList.toggle('hidden', !isAdminLoggedIn);
+      if (isAdminLoggedIn) renderAdminPosts();
+    }
+
+    function renderAdminPosts() {
+      const posts = loadPosts();
+      const box = document.getElementById('adminPostsList');
+      if (!posts.length) {
+        box.innerHTML = '<div class="text-sm text-slate-500">कुनै पोस्ट छैन।</div>';
+        return;
+      }
+      box.innerHTML = posts.map(p => `
+        <div class="border rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="text-sm">
+            <div class="font-bold">${escapeHtml(p.title)}</div>
+            <div class="text-xs text-slate-500">${p.approved ? 'स्वीकृत' : 'विचाराधीन'} • ${escapeHtml(badgeText(p.cat))}</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            ${!p.approved ? `<button type="button" onclick="approvePost(${p.id})" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold">स्वीकृत</button>` : ''}
+            <button type="button" onclick="deletePost(${p.id})" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold">मेटाउनुहोस्</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approvePost(id) {
+      const posts = loadPosts().map(p => p.id === id ? { ...p, approved: true } : p);
+      savePosts(posts);
+      renderAdminPosts();
+      renderPosts();
+    }
+
+    function deletePost(id) {
+      const posts = loadPosts().filter(p => p.id !== id);
+      savePosts(posts);
+      renderAdminPosts();
+      renderPosts();
+    }
+
+    renderPosts();
+  </script>
+</body>
+</html>
