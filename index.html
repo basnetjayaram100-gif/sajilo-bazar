@@ -1,0 +1,88 @@
+Html
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सजिलो बजार (Sajilo Bazar) — गोरखा</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-brand-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <button id="brandBtn" class="flex items-center gap-2.5 text-left rounded-xl px-1.5 py-1 hover:bg-brand-800/60 transition">
+        <div class="w-10 h-10 rounded-xl bg-white text-brand-700 flex items-center justify-center font-extrabold text-xl shadow-sm">
+          स
+        </div>
+        <div class="leading-tight">
+          <div id="brandNameEl" class="font-bold text-base sm:text-lg tracking-tight">सजिलो बजार</div>
+          <div id="brandTaglineEl" class="text-[11px] text-brand-100 hidden sm:block">गोरखाको आफ्नै डिजिटल बजार</div>
+        </div>
+      </button> 
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="quickSearchBtn" class="p-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 transition" aria-label="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </button>
+        <button id="topAdminBtn" onclick="promptAdminPin()" class="px-3 py-2 rounded-xl bg-white text-brand-800 hover:bg-brand-50 font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1 transition" aria-label="Admin">
+          <span>एडमिन</span><span>🔒</span>
+        </button>
+        <button id="openMenuBtn" class="relative p-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 transition" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span id="notifDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-brand-700"></span>
+        </button>
+        <button id="openSettingsBtn" class="p-2.5 rounded-xl bg-brand-800/70 hover:bg-brand-800 transition" aria-label="Settings">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header> 
+
+  <!-- Toast Banner -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div> 
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 pb-20">
+    <!-- Sub-view Back Bar -->
+    <div id="subHeader" class="hidden mb-4 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-sm">
+      <button id="backHomeBtn" class="inline-flex it
